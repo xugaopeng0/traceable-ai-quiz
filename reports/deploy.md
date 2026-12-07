@@ -47,7 +47,7 @@ traceable-ai-quiz-worker-1   Up 11 seconds
 - `ghcr.io/xugaopeng0/traceable-ai-quiz-<target>:<commit-sha>`
 - `ghcr.io/xugaopeng0/traceable-ai-quiz-<target>:latest`
 
-镜像参数取自 `.env.example` 的锁定镜像；构建缓存用 GitHub Actions cache。该工作流已实际运行 4 次并全部 success（`release` 运行 #1–#4，其中 #4 对应合并 PR #4–#6 后的 main 提交 `a2a20e3`），镜像已推送到 GHCR；运行记录见仓库 Actions 页（如 `actions/runs/47823480761`）。
+镜像参数取自 `.env.example` 的锁定镜像；构建缓存用 GitHub Actions cache。该工作流已实际运行 5 次并全部 success（`release` 运行 #1–#5，最新 #5 对应 main 提交 `82884b9`），镜像已推送到 GHCR；运行记录见仓库 Actions 页（如 `actions/runs/47823480761`）。
 
 ## 说明
 
