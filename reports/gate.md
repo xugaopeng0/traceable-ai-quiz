@@ -73,3 +73,10 @@ error: failed to push some refs to 'https://github.com/xugaopeng0/traceable-ai-q
 - `Makefile`：`check` / `check-fast` / `check-security`。
 - `.github/workflows/gate.yml`：CI 门禁。
 - `reports/gate-red.log`、`reports/gate-green.log`：两次运行的原始输出。
+
+## 2026-12-07：合并组员 PR #4–#6 后的门禁
+
+- 三个 PR 来自 fork，首次触发的 `gate` 运行被 GitHub 标记为 `action_required`（需要维护者批准工作流）；批准后三次运行均为 success。
+- 合并到 main 后：`gate` 运行 #18、#19 success；`release` 运行 #3、#4 success（镜像已发布到 GHCR）。
+- 分支保护仍然生效：2026-12-06 直接 push main 被拒（`Changes must be made through a pull request`），此后所有改动都经 PR 合入。
+- 合并提交：`369a8a0`（PR #4）、`8596580`（PR #5）、`a2a20e3`（PR #6）。
