@@ -99,6 +99,9 @@ export const api = {
     request<User>('/auth/register', { method: 'POST', body: JSON.stringify({ username, name, password }) }),
   logout: () => request<{ ok: boolean }>('/auth/logout', { method: 'POST' }),
   classes: () => request<Classroom[]>('/classes'),
+  adminTeachers: () => request<User[]>('/admin/teachers'),
+  createTeacher: (username: string, name: string, password: string) =>
+    request<User>('/admin/teachers', { method: 'POST', body: JSON.stringify({ username, name, password }) }),
   createClass: (name: string, description: string) =>
     request<Classroom>('/classes', { method: 'POST', body: JSON.stringify({ name, description }) }),
   joinClass: (code: string) => request<{ id: string }>('/classes/join', { method: 'POST', body: JSON.stringify({ code }) }),

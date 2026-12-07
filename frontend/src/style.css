@@ -314,3 +314,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
   .reader-head { flex-direction: column; align-items: flex-start; }
   .reader-pdf { height: 60vh; }
 }
+
+/* 管理员控制台 */
+.admin { display: flex; flex-direction: column; gap: 16px; padding: 8px 4px 48px; }
+.admin-head h1 { margin: 0 0 4px; }
+.admin-form { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; }
+.admin-table { width: 100%; }
+@media (max-width: 860px) {
+  .admin-form { grid-template-columns: 1fr; }
+}
