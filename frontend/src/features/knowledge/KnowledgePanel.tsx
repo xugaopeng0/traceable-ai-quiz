@@ -150,7 +150,7 @@ export function KnowledgePanel({ classID, canEdit }: { classID: string; canEdit:
                   <strong>{doc.title}</strong>
                   {(doc.strategy || doc.requested_strategy) && <small>切片策略 · {doc.strategy || doc.requested_strategy}</small>}
                   {doc.chunk_note && <p>{doc.chunk_note}</p>}
-                  {doc.error_code && <p className="index-error">{doc.error_code}</p>}
+                  {doc.error_code && <p className="index-error">{errorCodeLabel(doc.error_code)}</p>}
                 </div>
               </div>
               <span className={`ledger-status ${doc.status}`}>{statusLabel(doc.status)}</span>
@@ -163,6 +163,16 @@ export function KnowledgePanel({ classID, canEdit }: { classID: string; canEdit:
       </section>
     </div>
   )
+}
+
+function errorCodeLabel(code: string): string {
+  const labels: Record<string, string> = {
+    no_text: '扫描版 PDF：没有文字层，暂不支持 OCR',
+    unsupported: '文件格式暂不支持',
+    temporary_failure: '依赖服务暂不可用，可稍后重试',
+    gateway: '课程网关不可用',
+  }
+  return labels[code] ?? code
 }
 
 function statusLabel(status: string): string {

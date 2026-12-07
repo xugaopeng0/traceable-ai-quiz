@@ -288,7 +288,7 @@ export function QuizWorkbench({ classID, handouts, canEdit }: Props) {
               {docStatuses && docStatuses.length > 0 && (
                 <ul className="meta">
                   {docStatuses.map(doc => (
-                    <li key={doc.handout_id}>{doc.title}：{docStatusLabel(doc.status)}{doc.error_code ? `（${doc.error_code}）` : ''}</li>
+                    <li key={doc.handout_id}>{doc.title}：{docStatusLabel(doc.status)}{doc.error_code ? `（${docIndexErrorLabel(doc.error_code)}）` : ''}</li>
                   ))}
                 </ul>
               )}
@@ -551,6 +551,13 @@ function ItemEditor({ classID, item, onSaved }: { classID: string; item: ItemDet
       {message && <p className="meta">{message}</p>}
     </form>
   )
+}
+
+function docIndexErrorLabel(code: string): string {
+  if (code === 'no_text') return '扫描版 PDF，没有文字层，暂不支持 OCR'
+  if (code === 'unsupported') return '文件格式暂不支持'
+  if (code === 'temporary_failure') return '依赖服务暂不可用，可重试'
+  return code
 }
 
 function docStatusLabel(status: string): string {
