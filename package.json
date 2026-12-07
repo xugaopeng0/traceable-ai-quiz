@@ -22,6 +22,7 @@
     "reader:acceptance": "node scripts/handout-reader-acceptance.mjs",
     "reader:edge": "node scripts/handout-reader-edge.mjs",
     "reader:failure": "node scripts/handout-reader-failure-states.mjs",
+    "admin:acceptance": "node scripts/admin-acceptance.mjs",
     "spec:list": "openspec list",
     "spec:status": "openspec status --change define-traceable-quiz-platform",
     "spec:validate": "openspec validate --all --strict"
