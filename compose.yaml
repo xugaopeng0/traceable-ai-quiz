@@ -107,6 +107,8 @@ services:
         condition: service_completed_successfully
         required: false
     read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     restart: unless-stopped
