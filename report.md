@@ -1,8 +1,8 @@
 # 项目报告 · 知序 · 智能组卷
 
 - 项目：知序 · 智能组卷——班级讲义驱动的可溯源组卷与练习系统
-- 成员与分工：徐高鹏（后端与规约——改动集中在 `backend/internal/quiz/`、`backend/migrations/`、`openspec/`、`scripts/`、`Makefile`）；徐旎（前端与交互——改动集中在 `frontend/src/features/quiz/`、`frontend/src/features/practice/`、`frontend/src/features/handouts/`、`frontend/src/features/classes/`，浏览器验收与视觉记录在 `docs/verification.md` 与 `reports/`）；组员 shinozuka1126（评测执行与导出、组卷控件——PR #4–#6，改动集中在 `backend/internal/quiz/httpapi/controls.go`、`backend/internal/quiz/httpapi/export_test.go`、`docs/verification.md`）
-- 提交说明：徐旎的界面改动与徐高鹏共用同一提交账号；shinozuka1126 通过 fork PR 提交，合并记录见 PR #4–#6（`369a8a0`、`8596580`、`a2a20e3`）
+- 成员与分工：徐高鹏（后端与规约——改动集中在 `backend/internal/quiz/`、`backend/migrations/`、`openspec/`、`scripts/`、`Makefile`）；徐旎（前端与交互——改动集中在 `frontend/src/features/quiz/`、`frontend/src/features/practice/`、`frontend/src/features/handouts/`、`frontend/src/features/classes/`，浏览器验收与视觉记录在 `docs/verification.md` 与 `reports/`）；徐焜（GitHub shinozuka1126；评测执行与导出、组卷控件——PR #4–#6，改动集中在 `backend/internal/quiz/httpapi/controls.go`、`backend/internal/quiz/httpapi/export_test.go`、`docs/verification.md`）
+- 提交说明：徐旎的界面改动与徐高鹏共用同一提交账号；徐焜（GitHub shinozuka1126）通过 fork PR 提交，合并记录见 PR #4–#6（`369a8a0`、`8596580`、`a2a20e3`）
 - 仓库地址：https://github.com/xugaopeng0/traceable-ai-quiz
 - 演示视频下载地址：`（待填：百度网盘分享链接）`
 - 使用的 Harness：DeepSeek Harness（dsh），模型 `deepseek-flash`
@@ -46,7 +46,7 @@ AI 生成的产物：本组全部代码、规约与文档均由 AI 生成——�
 | # | 用什么手段查 | 查了什么 | 怎么判的 | 结果 |
 | --- | --- | --- | --- | --- |
 | 1 | AI 自审 + 脚本 `go test ./internal/quiz/authz/` | 标注放宽为成员写时，读权限是否被一并打开 | 学生访问 owner-only 读路由必须 403 | 测试报出学生可读评测结果 → 读保持 owner，仅标注视图用 `levelMemberRead`，负例常驻。记录：`reports/review-01.md` |
-| 2 | 脚本 `go test ./internal/platform/legacyapp/ -run TestOpenAPI`、`go test ./migrations/` | 新增 `/practice/` 端点与新迁移是否登记契约与 `verifyKnown` | 契约与路由双向一致、计数匹配；迁移版本可识别 | 红：路由多出、已实现操作数不符 → 补契约并同步嵌入副本（66→69），补迁移 008 分支 → 绿。记录：`reports/review-02.md` |
+| 2 | 脚本 `go test ./internal/platform/legacyapp/ -run TestOpenAPI`、`go test ./migrations/` | 新增 `/practice/` 端点与新迁移是否登记契约与 `verifyKnown` | 契约与路由双向一致、计数匹配；迁移版本可识别 | 红：路由多出、已实现操作数不符 → 补契约并同步嵌入副本（66→69；后续 PR #5 增至 73），补迁移 008 分支 → 绿。记录：`reports/review-02.md` |
 | 3 | 脚本 换题端到端（经 nginx 同源入口） | 预览是否返回 201 与 `preview_id`；应用是否只改目标题 | 预览 201 且带 id、新题与引用；应用 200 且兄弟题不变 | 红：客户端收到 503 而 API 实为 201（预览 11 秒超过服务端 10 秒写超时）；`preview_id` 为空（结构体按值传递）→ 延长写截止 + 改指针 → 9/9 PASS。记录：`reports/review-04.md` |
 | 4 | 人工确认 | PDF 两页的实际翻页与版式；换题「只换一题」的语义 | 真实浏览器可翻到第二页、版式正常；兄弟题修订号不变 | 确认通过；补 `scripts/risk-transaction.mjs` 断言并据此勾选归档任务。记录：`reports/review-03.md` |
 
@@ -64,7 +64,7 @@ AI 生成的产物：本组全部代码、规约与文档均由 AI 生成——�
 
 ## 5 门禁与演示（20 分）
 
-验证命令：`npm run check`（与 `make check` 同一条命令；本机 Windows 未安装 `make`，CI 在 Ubuntu 上跑 `make check`）退出码 0；`npm run security:go` 与 `npm run security:test` 退出码 0、高危 0 条。先红后绿的全程证据在 `reports/gate-red.log`（注入失败用例，`go` 步骤退出码 1，门禁停止）与 `reports/gate-green.log`（移除后完整通过，含隔离容器骨架），说明见 `reports/gate.md`。CI 已生效：GitHub Actions 在 push 与 PR 上共运行 6 次，最近一次 push 到 `main` 的运行 #6（`actions/runs/47654463187`）与 PR #1 的 `pull_request` 运行 #5（`actions/runs/47654439515`）均为 success；2026-12-07 合并组员 PR #4–#6 后 main 的门禁运行 #19 与 release #4 也均为 success；`main` 分支保护已开启并实测：2026-12-06 用本地提交直接 push `main` 被拒绝——`remote: Changes must be made through a pull request` / `push declined due to repository rule violations`，所有改动必须经 PR 合入。
+验证命令：`npm run check`（与 `make check` 同一条命令；本机 Windows 未安装 `make`，CI 在 Ubuntu 上跑 `make check`）退出码 0；`npm run security:go` 与 `npm run security:test` 退出码 0、高危 0 条。先红后绿的全程证据在 `reports/gate-red.log`（注入失败用例，`go` 步骤退出码 1，门禁停止）与 `reports/gate-green.log`（移除后完整通过，含隔离容器骨架），说明见 `reports/gate.md`。CI 已生效：GitHub Actions 在 push 与 PR 上共运行 6 次，最近一次 push 到 `main` 的运行 #6（`actions/runs/47654463187`）与 PR #1 的 `pull_request` 运行 #5（`actions/runs/47654439515`）均为 success；2026-12-07 合并组员 PR #4–#6 与 #7 后，main 最新门禁运行 #21 与 release #5 均为 success（`82884b9`）；`main` 分支保护已开启并实测：2026-12-06 用本地提交直接 push `main` 被拒绝——`remote: Changes must be made through a pull request` / `push declined due to repository rule violations`，所有改动必须经 PR 合入。
 
 演示录屏（时长控制在 3 分钟之内；开头带一段介绍，等待长的环节可以快进）：`（待填：百度网盘分享链接）`。内容为把上面的验证命令依次跑一遍并展示结果（`npm run check` 全绿、`node scripts/practice-acceptance.mjs` 19/19、`node scripts/handout-reader-acceptance.mjs` 19/19），再登录系统走一遍核心功能：上传讲义 → 圈本次重点组卷 → 查看覆盖 → 换题对比确认 → 发布 → 学生作答交卷 → 打开讲义阅读。逐分钟脚本见 `reports/demo-runbook.md`。
 

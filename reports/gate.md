@@ -80,3 +80,7 @@ error: failed to push some refs to 'https://github.com/xugaopeng0/traceable-ai-q
 - 合并到 main 后：`gate` 运行 #18、#19 success；`release` 运行 #3、#4 success（镜像已发布到 GHCR）。
 - 分支保护仍然生效：2026-12-06 直接 push main 被拒（`Changes must be made through a pull request`），此后所有改动都经 PR 合入。
 - 合并提交：`369a8a0`（PR #4）、`8596580`（PR #5）、`a2a20e3`（PR #6）。
+
+## 2026-12-07 补充：PR #7 合并后
+
+- 报告更新 PR #7 合并后，main 最新 `gate` 运行 #21 与 `release` 运行 #5 均为 success（main = `82884b9`）。
