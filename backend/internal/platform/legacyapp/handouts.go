@@ -119,7 +119,9 @@ func (a *App) upload(w http.ResponseWriter, r *http.Request, u *User) error {
 		return fail(409, "班级已归档，请先恢复")
 	}
 	r.Body = http.MaxBytesReader(w, r.Body, maxUpload+(1<<20))
-	if err = r.ParseMultipartForm(2 << 20); err != nil {
+	// 文件上限 50 MiB，全部留在内存里解析：api 容器根文件系统只读，
+	// 若超过 2 MiB 就落盘到 /tmp，没有可写临时目录时会直接 400「上传请求无效」。
+	if err = r.ParseMultipartForm(maxUpload); err != nil {
 		if r.MultipartForm != nil {
 			defer r.MultipartForm.RemoveAll()
 		}
