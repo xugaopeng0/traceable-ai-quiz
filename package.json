@@ -24,6 +24,7 @@
     "reader:failure": "node scripts/handout-reader-failure-states.mjs",
     "admin:acceptance": "node scripts/admin-acceptance.mjs",
     "upload:acceptance": "node scripts/upload-acceptance.mjs",
+    "quiz:source": "node scripts/quiz-source-pdf.mjs",
     "spec:list": "openspec list",
     "spec:status": "openspec status --change define-traceable-quiz-platform",
     "spec:validate": "openspec validate --all --strict"

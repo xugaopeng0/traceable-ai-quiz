@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ApiError } from '../../api/client'
+import { ApiError, api, type KnowledgeDocument } from '../../api/client'
 import {
   quiz, runStatusLabel,
   type GenerationRequest, type ItemDetail, type PaperDetail, type RunDetail, type RunSummary,
@@ -43,6 +43,8 @@ export function QuizWorkbench({ classID, handouts, canEdit }: Props) {
   const [runDetail, setRunDetail] = useState<RunDetail | null>(null)
   const [sources, setSources] = useState<SourceSummary[] | null>(null)
   const [sourcesError, setSourcesError] = useState<string | null>(null)
+  const [sourcesTick, setSourcesTick] = useState(0)
+  const [docStatuses, setDocStatuses] = useState<KnowledgeDocument[] | null>(null)
 
   const [focusInput, setFocusInput] = useState('')
   const [focusTouched, setFocusTouched] = useState(false)
@@ -72,7 +74,17 @@ export function QuizWorkbench({ classID, handouts, canEdit }: Props) {
         if (alive) setSourcesError(cause instanceof ApiError ? cause.message : '选材列表加载失败，请刷新页面重试')
       })
     return () => { alive = false }
-  }, [classID])
+  }, [classID, sourcesTick])
+
+  // 选材为空但班级已有讲义时，拉取索引状态，告诉教师卡在哪一步，而不是一句「暂无已发布讲义」。
+  useEffect(() => {
+    if (sources === null || sources.length > 0 || handouts.length === 0) return
+    let alive = true
+    api.knowledgeDocuments(classID)
+      .then(data => { if (alive) setDocStatuses(data.documents ?? []) })
+      .catch(() => { if (alive) setDocStatuses(null) })
+    return () => { alive = false }
+  }, [sources, handouts.length, classID])
 
   const handoutOptions: { id: string; title: string; locatorTypes?: string[]; maxOrdinal?: number }[] =
     sources ? sources.map(item => ({
@@ -265,11 +277,24 @@ export function QuizWorkbench({ classID, handouts, canEdit }: Props) {
           <label>标题<input value={title} onChange={e => setTitle(e.target.value)} maxLength={100} /></label>
           <label>讲义
             <select value={handoutID} onChange={e => setHandoutID(e.target.value)}>
-              {handoutOptions.length === 0 && <option value="">（暂无已发布讲义）</option>}
+              {handoutOptions.length === 0 && <option value="">{handouts.length === 0 ? '（本班还没有讲义）' : '（讲义索引未就绪）'}</option>}
               {handoutOptions.map(option => <option key={option.id} value={option.id}>{option.title}</option>)}
             </select>
           </label>
           {sourcesError && <p className="meta warn">选材列表加载失败，暂用班级讲义列表：{sourcesError}</p>}
+          {sources && sources.length === 0 && handouts.length > 0 && (
+            <div className="quiz-hint">
+              <p className="meta warn">已上传 {handouts.length} 份讲义，但还没有可用于组卷的索引。请到「知识库」点「建立索引」，完成后刷新。</p>
+              {docStatuses && docStatuses.length > 0 && (
+                <ul className="meta">
+                  {docStatuses.map(doc => (
+                    <li key={doc.handout_id}>{doc.title}：{docStatusLabel(doc.status)}{doc.error_code ? `（${doc.error_code}）` : ''}</li>
+                  ))}
+                </ul>
+              )}
+              <button type="button" onClick={() => { setSourcesTick(value => value + 1); setDocStatuses(null) }}>刷新选材</button>
+            </div>
+          )}
           <label>本次重点（选填）
             <textarea value={focusInput} onChange={e => setFocusInput(e.target.value)} onBlur={() => setFocusTouched(true)}
               aria-invalid={focusTouched && Boolean(focusError)} aria-describedby="focus-help"
@@ -526,4 +551,17 @@ function ItemEditor({ classID, item, onSaved }: { classID: string; item: ItemDet
       {message && <p className="meta">{message}</p>}
     </form>
   )
+}
+
+function docStatusLabel(status: string): string {
+  switch (status) {
+    case 'queued': return '排队中'
+    case 'extracting': return '提取中'
+    case 'embedding': return '向量化中'
+    case 'ready': return '可检索'
+    case 'failed': return '索引失败'
+    case 'unsupported': return '不支持该文件'
+    case 'paused': return '已暂停'
+    default: return status || '未索引'
+  }
 }

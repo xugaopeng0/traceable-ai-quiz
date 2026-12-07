@@ -49,6 +49,8 @@ ENTRYPOINT ["/app/api"]
 
 # 索引 worker 与 api 共用镜像内容；上传目录以只读卷挂载，正文写入仍由 api 完成。
 FROM ${ALPINE_IMAGE} AS worker
+# PDF 抽取依赖 poppler（pdfinfo/pdftotext）；缺失时知识库索引直接 failed(unsupported)。
+RUN apk add --no-cache poppler-utils
 COPY --from=go-build /out/worker /app/worker
 RUN mkdir -p /app/uploads && chown -R 65532:65532 /app
 USER 65532:65532
