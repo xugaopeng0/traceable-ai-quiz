@@ -24,8 +24,9 @@
 | 逐题生成与不可变提示词 | `internal/quiz/prompt`、`generate` 测试 | 已验证 |
 | 三次预算与崩溃记账 | `internal/quiz/attempts` 6 例 | 已验证 |
 | 语义评审与去重 | `internal/quiz/quality` 21 例 | 已验证（桩） |
-| 真实模型生成（DeepSeek） | `tmp/p8-quiz-e2e.mjs` 19 项、`docs/verification.md` 真实网关节 | 已验证 |
-| 真实模型快速集 | 16/16 通过（`npm run eval:quick:real`），门禁 status=passed | 已验证（小样本、关键词判定） |
+| 真实模型生成（DeepSeek） | 2026-12-07 真实对话模型端到端：2/2 接受、逐题审核、发布、两版导出、整卷重生成（`tmp/acceptance-20261207/real-e2e.log`） | 已验证 |
+| 真实模型快速集 | 2026-12-07 真实对话模型 + 本地嵌入替身，正式门禁 **16/16 passed**（`quick-real-2.log`、`quick-gate.log`） | 已验证（小样本、关键词判定） |
+| 真实嵌入模型与检索质量 | 当前仍用本地 4 维确定性嵌入替身；真实 Embedding API 尚未配置 | **未验证**（需真实 Embedding API） |
 | 生成约束（引用长度/指定切片/拒绝编造） | 5 个单测 + 真实模型 quick-12/14/16 | 已验证 |
 
 ## 3. 教师工作台
@@ -39,7 +40,7 @@
 | 发布事务、快照、并发 | `papers` 集成 8 例 | 已验证 |
 | 导出两种格式与两版 | `export` 集成 5 例 | 已验证 |
 | 三档响应式布局 | `tmp/ui-shots/`、浏览器断言 | 已验证 |
-| 超过 5 MiB 导出报错 | —— | **未验证**（构造不出该体量） |
+| 超过 5 MiB 导出报错 | `export_test.go` `TestExportRejectsOver5MiBWithoutTruncation`（6 MB 引文 → 422 `EXPORT_LIMIT`，无附件头、无截断正文） | 已验证 |
 
 ## 4. 评测台
 
@@ -74,14 +75,14 @@
 | 停机预算 15s / 20s | 实测 api 0.41s、worker 0.63s | 已验证 |
 | JSON 日志与无密钥 | 6/6 JSON、4 个密钥串均未出现 | 已验证 |
 | 备份恢复与删除演练 | 备份 0.75s、恢复 7.03s、恢复后已删文件 404 | 已验证 |
-| 依赖扫描 | `npm run security:go` RESULT PASS | 已验证 |
+| 依赖扫描 | 2026-12-05 `RESULT PASS`；2026-12-07 复跑因 `vuln.go.dev` 不可达 `BLOCKED` exit 2 | 已验证（历史）/本次阻断 |
 | 旧功能回归（问答/SSE） | `scripts/regression-knowledge.mjs` 30 项 | 已验证（本地网关替身） |
 | 问答场景可选（guided/direct） | `docs/verification.md`「解题引导」按场景可选节；真实模型 direct 12–13/13 | 已验证（小样本） |
 
 ## 6. 汇总
 
-- 已验证：32 项
-- 未验证：2 项（真实基线数字文件、5 MiB 导出上限）
+- 已验证：33 项
+- 未验证：2 项（真实基线数字文件、真实嵌入模型与检索质量）
 - 未完成：1 项（标注规模 100–150 条：已标 54 条）
 
 未验证项在 `docs/verification.md` 对应小节中均有说明，不得当作通过。
