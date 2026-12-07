@@ -64,7 +64,7 @@ AI 生成的产物：本组全部代码、规约与文档均由 AI 生成——�
 
 ## 5 门禁与演示（20 分）
 
-验证命令：`npm run check`（与 `make check` 同一条命令；本机 Windows 未安装 `make`，CI 在 Ubuntu 上跑 `make check`）退出码 0；`npm run security:go` 与 `npm run security:test` 退出码 0、高危 0 条。先红后绿的全程证据在 `reports/gate-red.log`（注入失败用例，`go` 步骤退出码 1，门禁停止）与 `reports/gate-green.log`（移除后完整通过，含隔离容器骨架），说明见 `reports/gate.md`。CI 已生效：GitHub Actions 在 push 与 PR 上共运行 6 次，最近一次 push 到 `main` 的运行 #6（`actions/runs/47654463187`）与 PR #1 的 `pull_request` 运行 #5（`actions/runs/47654439515`）均为 success；2026-12-07 合并组员 PR #4–#6 与 #7 后，main 最新门禁运行 #21 与 release #5 均为 success（`82884b9`）；`main` 分支保护已开启并实测：2026-12-06 用本地提交直接 push `main` 被拒绝——`remote: Changes must be made through a pull request` / `push declined due to repository rule violations`，所有改动必须经 PR 合入。
+验证命令：`npm run check`（与 `make check` 同一条命令；本机 Windows 未安装 `make`，CI 在 Ubuntu 上跑 `make check`）退出码 0；`npm run security:go` 与 `npm run security:test` 退出码 0、高危 0 条。先红后绿的全程证据在 `reports/gate-red.log`（注入失败用例，`go` 步骤退出码 1，门禁停止）与 `reports/gate-green.log`（移除后完整通过，含隔离容器骨架），说明见 `reports/gate.md`。CI 已生效：GitHub Actions 在 push 与 PR 上累计运行 29 次；push 到 `main` 的 gate 运行 #19/#21 与 release 运行 #3/#4/#5 均为 success；2026-12-07 合并组员 PR #4–#8 后，main 的门禁与发布继续保持成功；`main` 分支保护已开启并实测：2026-12-06 用本地提交直接 push `main` 被拒绝——`remote: Changes must be made through a pull request` / `push declined due to repository rule violations`，所有改动必须经 PR 合入。
 
 演示录屏（时长控制在 3 分钟之内；开头带一段介绍，等待长的环节可以快进）：`（待填：百度网盘分享链接）`。内容为把上面的验证命令依次跑一遍并展示结果（`npm run check` 全绿、`node scripts/practice-acceptance.mjs` 19/19、`node scripts/handout-reader-acceptance.mjs` 19/19），再登录系统走一遍核心功能：上传讲义 → 圈本次重点组卷 → 查看覆盖 → 换题对比确认 → 发布 → 学生作答交卷 → 打开讲义阅读。逐分钟脚本见 `reports/demo-runbook.md`。
 
