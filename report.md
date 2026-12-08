@@ -1,8 +1,8 @@
 # 项目报告 · 知序 · 智能组卷
 
 - 项目：知序 · 智能组卷——班级讲义驱动的可溯源组卷与练习系统
-- 成员与分工：徐高鹏（后端与规约——改动集中在 `backend/internal/quiz/`、`backend/migrations/`、`openspec/`、`scripts/`、`Makefile`）；徐旎（前端与交互——改动集中在 `frontend/src/features/quiz/`、`frontend/src/features/practice/`、`frontend/src/features/handouts/`、`frontend/src/features/classes/`，浏览器验收与视觉记录在 `docs/verification.md` 与 `reports/`）；徐焜（GitHub shinozuka1126；评测执行与导出、组卷控件——PR #4–#6，改动集中在 `backend/internal/quiz/httpapi/controls.go`、`backend/internal/quiz/httpapi/export_test.go`、`docs/verification.md`）
-- 提交说明：徐旎的界面改动与徐高鹏共用同一提交账号；徐焜（GitHub shinozuka1126）通过 fork PR 提交，合并记录见 PR #4–#6（`369a8a0`、`8596580`、`a2a20e3`）
+- 成员与分工：徐高鹏（后端与规约、前端界面与交互、门禁与验收脚本、部署——改动集中在 `backend/internal/quiz/`、`backend/migrations/`、`frontend/src/features/`、`openspec/`、`scripts/`、`Makefile`、`Dockerfile`、`.github/`）；徐焜（评测执行与导出、组卷控件——PR #4–#6，改动集中在 `backend/internal/quiz/httpapi/controls.go`、`backend/internal/quiz/httpapi/export_test.go`、`docs/verification.md`）
+- 提交说明：徐高鹏的提交覆盖后端、前端、规约与门禁；徐焜（GitHub shinozuka1126）通过 fork PR #4–#6 提交，合并提交 `369a8a0`、`8596580`、`a2a20e3`
 - 仓库地址：https://github.com/xugaopeng0/traceable-ai-quiz
 - 演示视频下载地址（北大网盘）：https://disk.pku.edu.cn/link/AA8E9D9A04C9CD473AAC416CDA80DDB906（文件名 202612081930.mp4，有效期至 2027-01-28）
 - 使用的 Harness：DeepSeek Harness（dsh），模型 `deepseek-flash`
