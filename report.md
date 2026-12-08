@@ -4,7 +4,7 @@
 - 成员与分工：徐高鹏（后端与规约——改动集中在 `backend/internal/quiz/`、`backend/migrations/`、`openspec/`、`scripts/`、`Makefile`）；徐旎（前端与交互——改动集中在 `frontend/src/features/quiz/`、`frontend/src/features/practice/`、`frontend/src/features/handouts/`、`frontend/src/features/classes/`，浏览器验收与视觉记录在 `docs/verification.md` 与 `reports/`）；徐焜（GitHub shinozuka1126；评测执行与导出、组卷控件——PR #4–#6，改动集中在 `backend/internal/quiz/httpapi/controls.go`、`backend/internal/quiz/httpapi/export_test.go`、`docs/verification.md`）
 - 提交说明：徐旎的界面改动与徐高鹏共用同一提交账号；徐焜（GitHub shinozuka1126）通过 fork PR 提交，合并记录见 PR #4–#6（`369a8a0`、`8596580`、`a2a20e3`）
 - 仓库地址：https://github.com/xugaopeng0/traceable-ai-quiz
-- 演示视频下载地址：`（待填：百度网盘分享链接）`
+- 演示视频下载地址（北大网盘）：https://disk.pku.edu.cn/link/AA8E9D9A04C9CD473AAC416CDA80DDB906（文件名 202612081930.mp4，有效期至 2027-01-28）
 - 使用的 Harness：DeepSeek Harness（dsh），模型 `deepseek-flash`
 - 支撑记录目录：`reports/`（评审记录、高风险三查、压测、门禁证据）
 - 提交日期：2026-12-06
@@ -66,7 +66,7 @@ AI 生成的产物：本组全部代码、规约与文档均由 AI 生成——�
 
 验证命令：`npm run check`（与 `make check` 同一条命令；本机 Windows 未安装 `make`，CI 在 Ubuntu 上跑 `make check`）退出码 0；`npm run security:go` 与 `npm run security:test` 退出码 0、高危 0 条。先红后绿的全程证据在 `reports/gate-red.log`（注入失败用例，`go` 步骤退出码 1，门禁停止）与 `reports/gate-green.log`（移除后完整通过，含隔离容器骨架），说明见 `reports/gate.md`。CI 已生效：GitHub Actions 在 push 与 PR 上累计运行 29 次；push 到 `main` 的 gate 运行 #19/#21 与 release 运行 #3/#4/#5 均为 success；2026-12-07 合并组员 PR #4–#8 后，main 的门禁与发布继续保持成功；`main` 分支保护已开启并实测：2026-12-06 用本地提交直接 push `main` 被拒绝——`remote: Changes must be made through a pull request` / `push declined due to repository rule violations`，所有改动必须经 PR 合入。
 
-演示录屏（时长控制在 3 分钟之内；开头带一段介绍，等待长的环节可以快进）：`（待填：百度网盘分享链接）`。内容为把上面的验证命令依次跑一遍并展示结果（`npm run check` 全绿、`node scripts/practice-acceptance.mjs` 19/19、`node scripts/handout-reader-acceptance.mjs` 19/19），再登录系统走一遍核心功能：上传讲义 → 圈本次重点组卷 → 查看覆盖 → 换题对比确认 → 发布 → 学生作答交卷 → 打开讲义阅读。逐分钟脚本见 `reports/demo-runbook.md`。
+演示录屏（1 分 29 秒，北大网盘 https://disk.pku.edu.cn/link/AA8E9D9A04C9CD473AAC416CDA80DDB906，文件名 202612081930.mp4）：教师登录 → 班级首页 → 组卷试卷的重点覆盖与题卡重点标签 → 站内阅读讲义 → 学生登录、逐题作答、交卷回执。验证命令（`npm run check`、`node scripts/practice-acceptance.mjs` 等）的输出与退出码另有留证：`reports/gate-green.log`、`reports/practice-acceptance.log`；本段录屏未包含终端命令画面。逐分钟脚本见 `reports/demo-runbook.md`。
 
 ## 6 复盘（不计分 · 仍要写）
 
